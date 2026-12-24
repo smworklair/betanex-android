@@ -1,0 +1,29 @@
+image: ghcr.io/cirruslabs/android-sdk:36
+
+stages:
+  - test
+  - build
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2"
+
+unit_tests:
+  stage: test
+  script:
+    - chmod +x gradlew
+    - ./gradlew testDebugUnitTest --no-daemon
+  artifacts:
+    when: always
+    reports:
+      junit: app/build/test-results/testDebugUnitTest/TEST-*.xml
+
+assemble_debug:
+  stage: build
+  script:
+    - chmod +x gradlew
+    - ./gradlew assembleDebug --no-daemon
+  artifacts:
+    paths:
+      - app/build/outputs/apk/debug/app-debug.apk
+    expire_in: 14 days
