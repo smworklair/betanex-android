@@ -1,6 +1,6 @@
 # betanex-android
 
-Компактный нативный Android-клиент для бэкенда [betaNEX](https://gitlab.com/Smworkspace/betaNEX) (`cmd/nexd`, Go + PostgreSQL + двойная запись).
+Компактный нативный Android-клиент для бэкенда [Ymirum](https://github.com/smworklair/Ymirum) (`cmd/nexd`, Go + PostgreSQL + двойная запись).
 
 ![Живые скриншоты betanex-android на Android 36](docs/screenshots.png)
 
